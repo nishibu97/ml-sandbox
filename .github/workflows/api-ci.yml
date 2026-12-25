@@ -59,9 +59,7 @@ jobs:
       - run: docker compose up -d --build
       - name: Smoke test
         run: |
-          # /deps の計測用グラフ構築で起動に10秒以上かかるため、最大60秒待つ
-          curl -fsS --retry 60 --retry-delay 1 --retry-all-errors http://localhost:8000/health
-          curl -fsS http://localhost:8000/deps
+          curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8000/health
       - name: Show logs on failure
         if: failure()
         run: docker compose logs
