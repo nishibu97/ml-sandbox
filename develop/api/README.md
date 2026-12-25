@@ -30,6 +30,17 @@ curl http://localhost:8000/health
 curl http://localhost:8000/deps
 ```
 
+## 静的解析・テスト
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy .
+uv run pytest
+```
+
+PR と `main` への push では、上記に加えて Docker ビルドと起動確認を GitHub Actions（`.github/workflows/api-ci.yml`）で実行する。
+
 ## API仕様
 ```
 http://localhost:8000/docs
