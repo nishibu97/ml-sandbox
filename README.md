@@ -58,6 +58,18 @@ notebook や Python ファイルでは、カーネル / インタープリタ選
 
 新しい `research/` 配下プロジェクトを追加したら、`python.venvFolders` への追記を忘れないこと。
 
+## 依存関係の更新
+
+| 担当 | 対象 | 内容 |
+|------|------|------|
+| Renovate（`renovate.json`） | `develop/api/`、GitHub Actions | 通常のバージョン更新。毎週月曜 0〜9時（JST）にPRを作成 |
+| Dependabot（リポジトリ設定） | 全ディレクトリの `uv.lock`、GitHub Actions | 脆弱性の修正。検知するとPRを自動作成 |
+
+- マージは手動。CI（`api-lint` / `api-test` / `api-build`）の成功を確認してからマージする
+- Renovateは公開から7日経過したバージョンだけを提案する（Python本体とuvのDockerイメージを除く）
+- `research/` はCIの対象外。DependabotのPRは、手元で `uv sync --locked` と動作を確認してからマージする
+- 更新状況は、Renovateが作成するIssue「Dependency Dashboard」で確認する
+
 ## 前提
 gcloud CLIをインストールすること
 https://docs.cloud.google.com/sdk/docs/install-sdk?hl=ja#linux

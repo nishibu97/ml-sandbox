@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "includePaths": ["develop/api/**", ".github/**"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["* 0-8 * * 1"],
+  "minimumReleaseAge": "7 days",
+  "automerge": false,
+  "vulnerabilityAlerts": {
+    "enabled": false
+  },
+  "packageRules": [
+    {
+      "description": "既定のautoでは「>=」の範囲内の更新が提案されないため、uv.lockを更新する",
+      "matchManagers": ["pep621"],
+      "rangeStrategy": "update-lockfile"
+    },
+    {
+      "description": "uvイメージのタグ（python3.x-trixie-slim）は標準のversioningで解釈できないため、個別に定義する",
+      "matchManagers": ["dockerfile"],
+      "matchPackageNames": ["ghcr.io/astral-sh/uv"],
+      "versioning": "regex:^python(?<major>\\d+)\\.(?<minor>\\d+)-(?<compatibility>.+)$"
+    },
+    {
+      "description": "Dockerfileと.python-versionを同じPRで更新する。片方だけ保留になるのを防ぐため、待機対象から外す",
+      "matchManagers": ["dockerfile", "pyenv"],
+      "matchPackageNames": ["ghcr.io/astral-sh/uv", "python"],
+      "groupName": "python version",
+      "minimumReleaseAge": null
+    }
+  ]
+}
