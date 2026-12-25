@@ -26,8 +26,6 @@ docker compose up -d --build
 ```bash
 curl http://localhost:8000/health
 # {"status":"ok"}
-
-curl http://localhost:8000/deps
 ```
 
 ## 静的解析・テスト
@@ -61,12 +59,8 @@ app/
 │   └── exceptions.py
 ├── clients/                 # 外部API通信（機能横断で共有）
 └── features/                # 機能ごとに独立
-    ├── health/
-    │   └── router.py
-    └── deps/                # ベンチマーク用（ネストした Depends）
-        ├── router.py
-        ├── schemas.py
-        └── deps.py
+    └── health/
+        └── router.py
 ```
 
 将来の AI 機能（例: `chat` / `analyze`）は `features/<name>/` 配下に

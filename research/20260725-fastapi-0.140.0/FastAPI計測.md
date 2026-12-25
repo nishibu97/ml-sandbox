@@ -36,7 +36,7 @@
 
 0.140.0 の改善対象は **ネストした `Depends` の Dependant グラフ**。巨大 JSON レスポンスより、深い dependency ツリーの方が差が出やすい。
 
-実装場所: `develop/api/app/features/deps/`
+実装場所: `develop/api/app/features/deps/`（計測後に削除。[計測時点のコード](https://github.com/nishibu97/ml-sandbox/tree/baa4cd1/develop/api/app/features/deps)）
 
 | 定数 | 値 | 意味 |
 |------|-----|------|
