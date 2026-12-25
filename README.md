@@ -70,19 +70,6 @@ notebook や Python ファイルでは、カーネル / インタープリタ選
 - `research/` はCIの対象外。DependabotのPRは、手元で `uv sync --locked` と動作を確認してからマージする
 - 更新状況は、Renovateが作成するIssue「Dependency Dashboard」で確認する
 
-## 前提
-gcloud CLIをインストールすること
-https://docs.cloud.google.com/sdk/docs/install-sdk?hl=ja#linux
-
-```
-gcloud --version
-
-gcloud auth login
-
-gcloud auth application-default login
-```
-
-
 ディレクトリ構成
 ```.ini
 ml-sandbox/
