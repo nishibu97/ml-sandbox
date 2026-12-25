@@ -6,7 +6,7 @@
 
 | パス | uv プロジェクト | Python |
 |------|----------------|--------|
-| `develop/api/` | API サーバー | 3.14（`.python-version` 参照） |
+| `develop/api/` | API サーバー | 3.15（`.python-version` 参照） |
 | `research/<YYYYMMDD-...>/` | 調査・実験ごと | 調査ディレクトリの `.python-version` 参照 |
 
 ### venv の activate / deactivate
@@ -76,7 +76,7 @@ gcloud auth application-default login
 ml-sandbox/
 ├── develop/api/          ← uv プロジェクト（API 専用）
 │   ├── pyproject.toml
-│   ├── .python-version   # 3.14
+│   ├── .python-version   # 3.15
 │   └── .venv/
 └── research/
     └── 20260526-Search-Tree/  ← uv プロジェクト（調査専用）

@@ -1,6 +1,6 @@
 # api
 
-FastAPI サーバー（uv / Python 3.14）
+FastAPI サーバー（uv / Python 3.15）
 
 このディレクトリは `develop/api/` 配下の **独立した uv プロジェクト**。  
 リポジトリ全体の Python 方針: [ルート README](../../README.md#python-環境uv)
