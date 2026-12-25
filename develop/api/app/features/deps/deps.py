@@ -73,7 +73,10 @@ def _make_chain_node(
     prev: Callable[..., Any],
     side_deps: list[Callable[..., Any]],
 ) -> Callable[..., dict[str, Any]]:
-    param_deps = [("previous", prev), *[ (f"s{i}", dep) for i, dep in enumerate(side_deps) ]]
+    param_deps = [
+        ("previous", prev),
+        *[(f"s{i}", dep) for i, dep in enumerate(side_deps)],
+    ]
 
     def body(**kwargs: Any) -> dict[str, Any]:
         previous = kwargs["previous"]
@@ -81,7 +84,9 @@ def _make_chain_node(
         side_sum = 0
         for side in sides:
             side_sum += side if isinstance(side, int) else int(side.get("sum", 0))
-        prev_val = previous if isinstance(previous, int) else int(previous.get("tip", 0))
+        prev_val = (
+            previous if isinstance(previous, int) else int(previous.get("tip", 0))
+        )
         return {
             "level": level,
             "tip": prev_val + side_sum + level,
